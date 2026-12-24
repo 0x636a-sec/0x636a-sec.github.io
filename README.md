@@ -41,3 +41,37 @@ The profile in config/obsidian.json configures relative Markdown links, automati
 4. Run `just start` to preview. Use `just obsidian-check` for a read-only comparison. It cannot verify device-local consent or test the Obsidian UI.
 
 Existing .obsidian directories are checked only. Any differences, including a newer plugin, are reported without overwriting files. Never commit .obsidian, personal settings, credentials or drafts. Other personal plugins, themes, keyboard shortcuts and notes require a separate private backup.
+
+## Manual Obsidian setup
+
+Use this checklist if you opened the vault before running `just bootstrap`, or if you want to reproduce the writing setup by hand. Keep existing settings you prefer. The reference profile is [config/obsidian.json](config/obsidian.json).
+
+1. Open the repository's `content/` folder as the vault. Paths below start inside that folder.
+2. In **Settings → Files and links**, apply the table below.
+3. In **Core plugins**, enable **Templates**. In **Templates**, select `templates` as the template folder. Use **Templates: Insert template** from the command palette to insert `publication.md` in articles or research notes.
+4. In **Community plugins**, allow plugins for this trusted vault. If Templater is missing, browse for **Templater** by SilentVoid13 and install it. Enable it. The community catalog may offer a different version from the pinned installer.
+5. In **Templater**, set the template folder to `templates`. Enable **Trigger Templater on new file creation** on each device. Choose folder templates, enable triggering only for matching files and add the rule below. Leave startup templates and user system commands off.
+
+| Files and links | Value |
+| --- | --- |
+| Default location for new notes | Same folder as the current file |
+| Default template for new notes | Leave blank |
+| Default location for new attachments | Subfolder under the current folder |
+| Subfolder name | `screenshots` |
+| New link format | Path from current file |
+| Automatically update internal links | On |
+| Use Wikilinks | Off |
+
+| Templater folder | Template file |
+| --- | --- |
+| `writeups` | `templates/writeup.md` |
+
+Enable **Automatic jump to cursor** and desktop syntax highlighting. Leave **Jump to note content after creating note** and mobile syntax highlighting off to match the profile.
+
+### Verify the writing workflow
+
+Right-click `writeups` and choose **New note**. At the Templater prompt enter `Preview Test`. With that filename available, expect `writeups/preview-test.md`, title `Preview Test`, today's date, an unchecked publish box and one set of headings. If you see literal `{{title}}`, check that the rule points to `writeup.md` and the native default template is blank.
+
+Paste a harmless screenshot below Overview. Check that the file lands in `writeups/screenshots/` and the Markdown link is relative. Run `just start` from the repository root and open [local write-ups](http://localhost:4321/writeups/). Confirm the draft and image render, then run `just stop`. Remove only the test note and its test image before committing.
+
+Run `just obsidian-check` to compare the saved settings and plugin files. A nonzero exit reports differences. Review them in Obsidian. The check cannot confirm the per-device trigger, so repeat the new-note test on each device.
