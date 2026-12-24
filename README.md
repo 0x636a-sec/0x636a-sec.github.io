@@ -5,7 +5,7 @@ Open content/ as an Obsidian vault. In Files and links, disable Wikilinks, choos
 ## Publish
 
 1. Create a lowercase hyphenated file like writeups/independent-labs/metasploitable3.md or research/dns.md or articles/my-note.md. Create subfolders as needed. Avoid index.md. Keep the filename stable for permanent links.
-2. Use the automatic Templater write-up template under writeups, or insert publication.md with the core Templates plugin elsewhere. Fill in the title, description and date. Use lowercase hyphenated tags. Delete optional fields you do not use. The title becomes the H1. Use ## and ### for navigation. Use standard relative Markdown links including .md and ![caption](screenshots/figure.png) for screenshots. Use fenced code with a language, including mermaid for diagrams.
+2. Use the automatic Templater write-up template under writeups, or insert publication.md with the core Templates plugin elsewhere. Fill in the title, description and date. Use lowercase hyphenated tags. Delete optional fields you do not use. Both templates supply publication metadata and leave the body blank. Add, rename, reorder or omit sections to suit the publication. The title becomes the H1. Use ## and ### for automatically generated navigation. Use standard relative Markdown links including .md and ![caption](screenshots/figure.png) for screenshots. Use fenced code with a language, including mermaid for diagrams.
 3. Review publication rights, personal identifiers, screenshots and metadata before pushing. Set publish to true in the approved copy. A false or missing value excludes the note from the production site. Use unquoted YAML booleans. It cannot make a Git file private.
 4. Commit this Markdown and its images on a branch, open a pull request, check Publish / build, then merge into main. The Publish workflow builds the indexes, RSS, search and article navigation, checks links, and deploys to https://0x636a-sec.github.io/ after successful validation. No sidebar edits are needed. Direct pushes to main also trigger deployment.
 
@@ -70,8 +70,8 @@ Enable **Automatic jump to cursor** and desktop syntax highlighting. Leave **Jum
 
 ### Verify the writing workflow
 
-Right-click `writeups` and choose **New note**. At the Templater prompt enter `Preview Test`. With that filename available, expect `writeups/preview-test.md`, title `Preview Test`, today's date, an unchecked publish box and one set of headings. If you see literal `{{title}}`, check that the rule points to `writeup.md` and the native default template is blank.
+Right-click `writeups` and choose **New note**. At the Templater prompt enter `Preview Test`. With that filename available, expect `writeups/preview-test.md`, title `Preview Test`, today's date, an unchecked publish box and a blank body with the cursor ready for writing. If you see literal `{{title}}`, check that the rule points to `writeup.md` and the native default template is blank.
 
-Paste a harmless screenshot below Overview. Check that the file lands in `writeups/screenshots/` and the Markdown link is relative. Run `just start` from the repository root and open [local write-ups](http://localhost:4321/writeups/). Confirm the draft and image render, then run `just stop`. Remove only the test note and its test image before committing.
+Add any heading you want, then paste a harmless screenshot beneath it. Check that the file lands in `writeups/screenshots/` and the Markdown link is relative. Run `just start` from the repository root and open [local write-ups](http://localhost:4321/writeups/). Confirm the draft and image render, then run `just stop`. Remove only the test note and its test image before committing.
 
 Run `just obsidian-check` to compare the saved settings and plugin files. A nonzero exit reports differences. Review them in Obsidian. The check cannot confirm the per-device trigger, so repeat the new-note test on each device.

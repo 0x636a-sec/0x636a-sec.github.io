@@ -19,16 +19,4 @@ tags: []
 publish: false
 ---
 
-## Overview
-
 <% tp.file.cursor(1) %>
-
-## Observations
-
-### Evidence
-
-## Interpretation
-
-## Lessons learned
-
-## References

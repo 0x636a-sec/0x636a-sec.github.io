@@ -6,14 +6,3 @@ tags: []
 publish: false
 ---
 
-## Overview
-
-## Observations
-
-### Evidence
-
-## Interpretation
-
-## Lessons learned
-
-## References
