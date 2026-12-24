@@ -1,3 +1,5 @@
+import {publishedFiles} from "./publication.mjs"
+import assert from "node:assert/strict"
 import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs'
 import {load} from 'cheerio'
 const site='https://0x636a-sec.github.io'
@@ -16,3 +18,9 @@ for(const path of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.ht
  }
 }
 if(!existsSync('dist/pagefind/pagefind.js'))throw Error('Missing search')
+
+// Catch both missing publications and stale routes after changing a flag.
+const expected=publishedFiles().map(file=>file.replace(/\.md$/,'/index.html')).sort()
+const actual=readdirSync('dist',{recursive:true}).map(p=>p.replaceAll('\\','/'))
+ .filter(p=>/^(writeups|articles|research)\/.+\/index\.html$/.test(p)).sort()
+assert.deepEqual(actual,expected,'Published paths must match approved Markdown')

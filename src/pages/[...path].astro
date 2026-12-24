@@ -19,6 +19,7 @@ const home=!Astro.params.path
 <Base title={title} description={post?.data.description}>
 {post?<div class="reader">
 <article data-pagefind-body>
+{!post.data.publish&&<strong class="category">Draft · Local preview only</strong>}
 <a class="category" href={'/'+post.id.split('/')[0]+'/'}>{groups[post.id.split('/')[0]]}</a>
 <h1 data-pagefind-meta="title">{title}</h1>
 <div class="meta">{[dateText(post.data.date),Math.max(1,Math.ceil(post.body.trim().split(/\s+/).length/210))+' min read',post.data.platform,post.data.os].filter(Boolean).join('  ·  ')}</div>
@@ -34,7 +35,7 @@ const home=!Astro.params.path
 {kind==='about'?<div class="prose" data-pagefind-body><p>I'm 0x636a. I write about penetration testing in controlled labs and the infrastructure behind it.</p><p>Each write-up follows a question through the evidence, the explanations I considered, and what changed my mind.</p></div>:
 kind==='tags'?<div class="tags">{list.map(t=><a href={'/tags/'+t+'/'}>#{t}</a>)}</div>:
 list.map(p=><article class="row">
-<div class="meta">{dateText(p.data.date)} · {groups[p.id.split('/')[0]]}</div>
+<div class="meta">{!p.data.publish&&"Draft · "}{dateText(p.data.date)} · {groups[p.id.split('/')[0]]}</div>
 <h2><a href={'/'+p.id+'/'}>{p.data.title}</a></h2>
 <p>{p.data.description}</p><div class="tags">{p.data.tags.map(t=><a href={'/tags/'+t+'/'}>#{t}</a>)}</div></article>)}
 {kind!=='about'&&!list.length&&<p class="empty">{home?'Lab write-ups, security research and technical articles by 0x636a. The first publication is in preparation.':'No publications here yet.'}</p>}

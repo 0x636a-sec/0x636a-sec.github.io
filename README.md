@@ -6,9 +6,9 @@ Open content/ as an Obsidian vault. In Files and links, disable Wikilinks, choos
 
 1. Create a lowercase hyphenated file like writeups/independent-labs/metasploitable3.md or research/dns.md or articles/my-note.md. Create subfolders as needed. Avoid index.md. Keep the filename stable for permanent links.
 2. Insert the publication template. Fill in the title, description and date. Use lowercase hyphenated tags. Delete optional fields you do not use. The title becomes the H1. Use ## and ### for navigation. Use standard relative Markdown links including .md and ![caption](images/figure.png) for screenshots. Use fenced code with a language, including mermaid for diagrams.
-3. Review publication rights, personal identifiers, screenshots and metadata before pushing. Set publish to true in the approved copy. A false or missing value fails the build. It cannot make a Git file private.
+3. Review publication rights, personal identifiers, screenshots and metadata before pushing. Set publish to true in the approved copy. A false or missing value excludes the note from the production site. Use unquoted YAML booleans. It cannot make a Git file private.
 4. Commit this Markdown and its images on a branch, open a pull request, check Publish / build, then merge into main. The Publish workflow builds the indexes, RSS, search and article navigation, checks links, and deploys to https://0x636a-sec.github.io/ after successful validation. No sidebar edits are needed. Direct pushes to main also trigger deployment.
 
 ## Local preview (optional)
 
-Use Node 24. Run npm ci then npm run dev. For search and final checks run npm run build then npm run preview. Pagefind is generated during build. Validation includes limited pattern checks, not comprehensive secret scanning. Do not put private files in public/ or tracked directories.
+Use Node 24. Run `npm ci` then `npm run dev`. Open http://localhost:4321/writeups/ and select your draft. With `publish: false`, title and date are enough to start. Keep the development server local. Avoid linking published notes to drafts. For search and final checks run npm run build then npm run preview. Production preview and Pagefind include only published notes. Validation includes limited pattern checks, not comprehensive secret scanning. Do not put private files in public/ or tracked directories.
