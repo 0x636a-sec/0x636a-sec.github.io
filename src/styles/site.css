@@ -8,7 +8,7 @@ header{border-bottom:1px solid var(--line)}
 .bar,main,footer{width:min(1080px,91%);margin:auto}
 .bar,nav,.tools,footer,.siblings,form,.tags{display:flex;align-items:center;gap:1.5rem}
 .bar{height:64px}
-.brand{font:700 24px 'JetBrains Mono',monospace;letter-spacing:-1.6px;margin-right:auto}
+.brand{font:700 24px/31px 'JetBrains Mono',monospace;letter-spacing:-1.6px;margin-right:auto}
 .brand span,.active,nav [aria-current]{color:var(--blue)}
 .brand,nav a,h2 a{color:var(--ink)}
 nav,.tools,footer,aside,.meta,.tags,.category,details{font-size:14px}
@@ -57,4 +57,4 @@ input{min-width:0;flex:1;cursor:text}
 #zoom img{display:block;margin:auto;cursor:zoom-out}
 .skip{position:absolute;top:-100px}.skip:focus{top:0;background:var(--bg)}
 @media(max-width:950px){.reader{display:block;max-width:780px;margin:auto}aside{display:none}details{display:block;margin:24px 0}summary{cursor:pointer}}
-@media(max-width:670px){.bar{flex-wrap:wrap;height:auto;gap:4px;padding:3px 0}nav{order:3;width:100%;justify-content:space-between;gap:6px;font-size:13px}body{font-size:16px}h2{font-size:24px}.siblings{font-size:14px}}
+@media(max-width:670px){.bar{flex-wrap:wrap;min-height:64px;height:auto;gap:4px;padding:3px 0}nav{order:3;width:100%;justify-content:space-between;gap:6px;font-size:13px}body{font-size:16px}h2{font-size:24px}.siblings{font-size:14px}}

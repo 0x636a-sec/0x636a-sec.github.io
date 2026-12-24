@@ -4,6 +4,7 @@ const site='https://0x636a-sec.github.io'
 const html=f=>load(readFileSync(f,'utf8'))
 for(const path of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html'))){
  const $=html('dist/'+path)
+ if(!$('head style').text().includes(".bar{") || $('link[rel="stylesheet"]').length) throw Error(path+" must contain its own layout CSS")
  for(const el of $('a[href],img[src],script[src],link[href]')){
  const raw=$(el).attr('href')??$(el).attr('src')
  const u=new URL(raw,site+'/'+path.replace(/index\.html$/,''))
