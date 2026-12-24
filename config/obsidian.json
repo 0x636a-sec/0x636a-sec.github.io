@@ -1,0 +1,25 @@
+{
+  "app.json": {
+    "attachmentFolderPath": "./screenshots",
+    "newLinkFormat": "relative",
+    "useMarkdownLinks": true,
+    "alwaysUpdateLinks": true,
+    "newFileLocation": "current"
+  },
+  "templates.json": {
+    "folder": "templates"
+  },
+  "plugins/templater-obsidian/data.json": {
+    "data_version": 2,
+    "templates_folder": "templates",
+    "auto_jump_to_cursor": true,
+    "jump_to_cursor_after_file_name": false,
+    "syntax_highlighting": true,
+    "syntax_highlighting_mobile": false,
+    "trigger_on_file_creation_mode": "folder",
+    "only_trigger_for_matching_files": true,
+    "folder_templates": [
+      {"folder": "writeups", "template": "templates/writeup.md"}
+    ]
+  }
+}

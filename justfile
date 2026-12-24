@@ -33,3 +33,14 @@ backup destination:
 # Recover missing files from a trusted backup without overwriting files
 restore source:
     @python3 scripts/vault.py restore {{quote(source)}}
+
+# Provision a fresh vault, or check an existing one without changing it
+obsidian:
+    @python3 scripts/obsidian.py install
+
+# Compare local preferences and plugin files with the publishing profile
+obsidian-check:
+    @python3 scripts/obsidian.py check
+
+# Set up both site dependencies and a new Obsidian profile
+bootstrap: setup obsidian
