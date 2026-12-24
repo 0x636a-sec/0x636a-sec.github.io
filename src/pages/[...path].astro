@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro'
+import {all,groups,dateText} from '../posts'
+import {render} from 'astro:content'
+export async function getStaticPaths(){
+ const posts=await all()
+ const page=(path,title,list,kind='list')=>({params:{path},props:{title,list,kind}})
+ const tags=[...new Set(posts.flatMap(p=>p.data.tags))].sort()
+ return [page(undefined,'Latest publications',posts),page('about','About',[],'about'),page('tags','Tags',tags,'tags'),
+ ...Object.entries(groups).map(([k,v])=>page(k,v,posts.filter(p=>p.id.startsWith(k+'/')))),
+ ...tags.map(t=>page('tags/'+t,'#'+t,posts.filter(p=>p.data.tags.includes(t)))),
+ ...posts.map((post,i)=>({params:{path:post.id},props:{post,title:post.data.title,prev:posts[i+1],next:posts[i-1]}}))]
+}
+const {post,title,list,kind,prev,next}=Astro.props
+const {Content,headings=[]}=post?await render(post):{}
+const toc=headings.filter(h=>[2,3].includes(h.depth))
+const home=!Astro.params.path
+---
+<Base title={title} description={post?.data.description}>
+{post?<div class="reader">
+<article data-pagefind-body>
+<a class="category" href={'/'+post.id.split('/')[0]+'/'}>{groups[post.id.split('/')[0]]}</a>
+<h1 data-pagefind-meta="title">{title}</h1>
+<div class="meta">{[dateText(post.data.date),Math.max(1,Math.ceil(post.body.trim().split(/\s+/).length/210))+' min read',post.data.platform,post.data.os].filter(Boolean).join('  ·  ')}</div>
+<div class="tags">{post.data.tags.map(t=><a href={'/tags/'+t+'/'}>#{t}</a>)}</div>
+{toc.length>0&&<details><summary>On this page</summary>{toc.map(h=><a href={'#'+h.slug}>{h.text}</a>)}</details>}
+<div class="prose"><Content/></div>
+<div class="siblings" data-pagefind-ignore>{prev&&<a href={'/'+prev.id+'/'}>← {prev.data.title}</a>}{next&&<a href={'/'+next.id+'/'}>{next.data.title} →</a>}</div>
+</article>
+{toc.length>0&&<aside><strong>On this page</strong>{toc.map(h=><a class={h.depth===3?'sub':''} href={'#'+h.slug}>{h.text}</a>)}</aside>}
+</div>:<section class="index">
+{home&&<p class="category">0x636a / Security notebook</p>}
+<h1>{title}</h1>
+{kind==='about'?<div class="prose" data-pagefind-body><p>I'm 0x636a. I write about penetration testing in controlled labs and the infrastructure behind it.</p><p>Each write-up follows a question through the evidence, the explanations I considered, and what changed my mind.</p></div>:
+kind==='tags'?<div class="tags">{list.map(t=><a href={'/tags/'+t+'/'}>#{t}</a>)}</div>:
+list.map(p=><article class="row">
+<div class="meta">{dateText(p.data.date)} · {groups[p.id.split('/')[0]]}</div>
+<h2><a href={'/'+p.id+'/'}>{p.data.title}</a></h2>
+<p>{p.data.description}</p><div class="tags">{p.data.tags.map(t=><a href={'/tags/'+t+'/'}>#{t}</a>)}</div></article>)}
+{kind!=='about'&&!list.length&&<p class="empty">{home?'Lab write-ups, security research and technical articles by 0x636a. The first publication is in preparation.':'No publications here yet.'}</p>}
+</section>}
+</Base>

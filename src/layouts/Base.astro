@@ -1,0 +1,75 @@
+---
+import '@fontsource-variable/inter/index.css'
+import '@fontsource/jetbrains-mono/latin-400.css'
+import '../styles/site.css'
+import {groups} from '../posts'
+const {title,description='Field notes, lab write-ups and security research by 0x636a.'}=Astro.props
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} · 0x636a</title><meta name="description" content={description}/>
+<link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
+<link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
+<script is:inline>try{if(localStorage.theme==='dark')document.documentElement.dataset.dark=''}catch{}</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="/"><span>0x</span>636a</a>
+<nav>{Object.entries({...groups,tags:'Tags',about:'About'}).map(([k,v])=><a href={'/'+k+'/'} aria-current={Astro.url.pathname.startsWith('/'+k+'/')?'page':undefined}>{v}</a>)}</nav>
+<div class="tools"><button id="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<button id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></div>
+</div></header>
+<main id="main"><slot/></main>
+<footer><a href="/">0x636a</a><a href="/rss.xml">RSS feed ↗</a></footer>
+<dialog id="find"><form method="dialog"><input aria-label="Search publications" placeholder="Search publications…" type="search" autofocus/><button>Close</button></form><div id="results" aria-live="polite"></div></dialog>
+<dialog id="zoom"><button>Close</button><img alt=""/></dialog>
+<script>
+const find=document.querySelector<HTMLDialogElement>('#find')!
+const input=find.querySelector('input')!
+const results=document.querySelector('#results')!
+document.querySelector('#theme')!.addEventListener('click',()=>{
+ const dark=document.documentElement.toggleAttribute('data-dark')
+ try{localStorage.theme=dark?'dark':'light'}catch{}
+})
+document.querySelector('#search')!.addEventListener('click',()=>find.showModal())
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!find.open&&!e.ctrlKey&&!e.metaKey){e.preventDefault();find.showModal()}})
+let sequence=0
+input.oninput=async()=>{
+ const s=++sequence,q=input.value.trim()
+ results.replaceChildren()
+ if(!q)return
+ try{
+ const url='/pagefind/pagefind.js'
+ const engine=await import(/* @vite-ignore */url)
+ const hits=await engine.search(q)
+ const items=await Promise.all(hits.results.slice(0,15).map((r:any)=>r.data()))
+ if(s!==sequence)return
+ if(!items.length)results.textContent='No matching publications.'
+ for(const item of items){const a=document.createElement('a');a.href=item.url;a.textContent=item.meta.title;results.append(a)}
+ }catch{results.textContent='Search is available in the published build.'}
+}
+const zoom=document.querySelector<HTMLDialogElement>('#zoom')!
+zoom.onclick=()=>zoom.close()
+document.querySelectorAll<HTMLImageElement>('.prose img').forEach(img=>{
+ const b=document.createElement('button');b.className='enlarge';b.ariaLabel='Enlarge '+img.alt;img.before(b);b.append(img)
+ b.onclick=()=>{zoom.querySelector('img')!.src=img.src;zoom.showModal()}
+})
+for(const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')){
+ if(pre.dataset.language==='mermaid'){
+ const {default:m}=await import('mermaid')
+ m.initialize({startOnLoad:false,securityLevel:'strict'})
+ const div=document.createElement('div');div.textContent=pre.innerText;pre.replaceWith(div);await m.run({nodes:[div]});continue
+ }
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy'
+ b.onclick=async()=>{await navigator.clipboard.writeText(pre.innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
+ pre.before(b)
+}
+const links=[...document.querySelectorAll<HTMLAnchorElement>('aside a')]
+function mark(){let current=links[0];for(const a of links)if((document.getElementById(decodeURIComponent(a.hash.slice(1)))?.getBoundingClientRect().top??Infinity)<135)current=a
+ for(const a of links)a.classList.toggle('active',a===current)}
+if(links.length){mark();addEventListener('scroll',mark,{passive:true})}
+</script>
+</body></html>
