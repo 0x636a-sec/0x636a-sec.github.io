@@ -9,4 +9,7 @@ function notes(){
    }
  })
 }
-export default defineConfig({site:'https://0x636a-sec.github.io',trailingSlash:'always',markdown:{remarkPlugins:[notes],shikiConfig:{theme:'github-light',wrap:false}}})
+export default defineConfig({
+ // Keep each HTML page styled even if a previous deployment's hashed CSS is gone.
+ build:{inlineStylesheets:'always'},
+ site:'https://0x636a-sec.github.io',trailingSlash:'always',markdown:{remarkPlugins:[notes],shikiConfig:{theme:'github-light',wrap:false}}})
